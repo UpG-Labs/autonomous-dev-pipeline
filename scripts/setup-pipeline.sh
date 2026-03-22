@@ -22,18 +22,18 @@ cat > "$REPO_PATH/pipeline.json" << EOF
   },
   "schedule": {
     "devCycle": {
-      "cron": "0 8,10,12,14,16,18,20 * * *",
-      "timezone": "Europe/Berlin",
+      "cron": "0 8,10,12,14,16 * * *",
+      "timezone": "America/Chicago",
       "enabled": true
     },
     "codeAudit": {
       "cron": "0 6 * * *",
-      "timezone": "Europe/Berlin",
+      "timezone": "America/Chicago",
       "enabled": true
     }
   },
   "models": {
-    "lead": "anthropic/claude-opus-4-6",
+    "lead": "opus",
     "worker": "sonnet",
     "reviewTimeout": 600,
     "workerTimeout": 300
@@ -53,8 +53,13 @@ cat > "$REPO_PATH/pipeline.json" << EOF
     "language": "CONFIGURE_ME",
     "rules": {}
   },
+  "issueQueue": {
+    "priorityLabels": ["priority:critical", "priority:high", "priority:medium", "priority:low"],
+    "excludeLabels": ["wontfix", "duplicate", "on-hold"],
+    "maxConcurrentPRs": 3
+  },
   "notifications": {
-    "channel": "telegram",
+    "channel": "discord",
     "onMerge": true,
     "onFailure": true,
     "onAuditFindings": true
@@ -82,5 +87,5 @@ echo "Next steps:"
 echo "  1. Edit pipeline.json — set tokenPath and language"
 echo "  2. Enable autoMerge if desired"
 echo "  3. Set up GitHub Actions (see references/crons.md)"
-echo "  4. Install Claude Code GitHub App: https://github.com/apps/claude"
+echo "  4. Create an org-level Actions secret for Copilot CLI: https://git.new/PWmXj2I"
 echo "  5. Create OpenClaw cron jobs (see references/crons.md)"

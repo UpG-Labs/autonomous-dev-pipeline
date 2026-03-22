@@ -25,7 +25,7 @@ security are non-negotiable.
 
 ```
 ┌─────────────────────────────────────────────┐
-│                 OPUS (Lead)                  │
+│                 OPUS (Lead)                 │
 │  • Picks issues from priority queue         │
 │  • Writes implementation specs              │
 │  • Reviews all code (quality + security)    │
@@ -40,10 +40,10 @@ security are non-negotiable.
      └───────────┘ └───────────┘
            │              │
      ┌─────▼──────────────▼───────────────────┐
-     │            GitHub                       │
-     │  • CI tests (GitHub Actions)            │
-     │  • Claude Code Review (approve/reject)  │
-     │  • Auto-merge when all gates pass       │
+     │            GitHub                      │
+     │  • CI tests (GitHub Actions)           │
+     │  • Copilot CLI Review (approve/reject) │
+     │  • Auto-merge when all gates pass      │
      └────────────────────────────────────────┘
 ```
 
@@ -56,7 +56,7 @@ creates a PR. See [references/dev-cycle.md](references/dev-cycle.md).
 ### 2. Auto-Merge Gates
 PRs merge automatically ONLY when ALL gates pass:
 - CI tests pass (GitHub Actions)
-- Claude Code Review approves
+- Copilot CLI Review approves
 - Opus expert review approves (reads full diff)
 - No unresolved review comments
 - No merge conflicts

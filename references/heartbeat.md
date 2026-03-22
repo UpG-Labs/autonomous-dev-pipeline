@@ -14,12 +14,14 @@ Add these to your HEARTBEAT.md:
 ```
 
 ## What to Fix Immediately
+
 - CI failures on open PRs (rebase, fix compilation, fix tests)
 - Workers that created files but forgot project registration
 - Merge conflicts from parallel PRs
 - Rate limit errors that blocked cycles
 
 ## What to Log for Next Cycle
+
 - Issues discovered during heartbeat auditing
 - Patterns of worker mistakes (for prompt improvement)
 - Config tweaks needed

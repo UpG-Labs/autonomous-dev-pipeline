@@ -5,26 +5,26 @@
 ```json
 {
   "repo": {
-    "owner": "dmayk",
-    "name": "Verso",
+    "owner": "UpG-Labs",
+    "name": "example-repo",
     "localPath": "/path/to/local/clone",
     "defaultBranch": "main",
     "tokenPath": "/path/to/.secrets/github-token"
   },
   "schedule": {
     "devCycle": {
-      "cron": "0 8,10,12,14,16,18,20 * * *",
-      "timezone": "Europe/Berlin",
+      "cron": "0 8,10,12,14,16 * * *",
+      "timezone": "America/Chicago",
       "enabled": true
     },
     "codeAudit": {
       "cron": "0 6 * * *",
-      "timezone": "Europe/Berlin",
+      "timezone": "America/Chicago",
       "enabled": true
     }
   },
   "models": {
-    "lead": "anthropic/claude-opus-4-6",
+    "lead": "opus",
     "worker": "sonnet",
     "reviewTimeout": 600,
     "workerTimeout": 300
@@ -60,7 +60,7 @@
     "maxConcurrentPRs": 3
   },
   "notifications": {
-    "channel": "telegram",
+    "channel": "discord",
     "onMerge": true,
     "onFailure": true,
     "onAuditFindings": true
@@ -71,6 +71,7 @@
 ## Language Presets
 
 ### Swift (macOS/iOS)
+
 ```json
 {
   "quality": {
@@ -88,6 +89,7 @@
 ```
 
 ### TypeScript/Node.js
+
 ```json
 {
   "quality": {
@@ -103,6 +105,7 @@
 ```
 
 ### Rust
+
 ```json
 {
   "quality": {
@@ -117,6 +120,7 @@
 ```
 
 ### Python
+
 ```json
 {
   "quality": {

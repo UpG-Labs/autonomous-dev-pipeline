@@ -3,13 +3,15 @@
 ## Dev Cycle Cron
 
 Set up via OpenClaw cron:
-- **Schedule:** Every 2 hours during work hours (e.g., `0 8,10,12,14,16,18,20 * * *`)
+
+- **Schedule:** Every 2 hours during work hours (e.g., `0 8,10,12,14,16 * * *`)
 - **Timezone:** Your local timezone
 - **Model:** Opus for lead, spawns Sonnet workers
 - **Session:** Isolated
 - **Timeout:** 600s (10 min)
 
 The cron prompt should instruct the agent to:
+
 1. Read pipeline config and dev state
 2. Check open PRs for auto-merge eligibility
 3. Pick next issue from priority queue
@@ -26,6 +28,7 @@ The cron prompt should instruct the agent to:
 - **Timeout:** 600s
 
 The cron prompt should instruct the agent to:
+
 1. Run the full audit checklist from [code-audit.md](code-audit.md)
 2. Check for duplicates before filing issues
 3. Write a summary to daily memory
@@ -33,6 +36,7 @@ The cron prompt should instruct the agent to:
 ## GitHub Actions (CI)
 
 ### Test Workflow
+
 ```yaml
 name: Tests
 on:
@@ -49,14 +53,15 @@ jobs:
         run: <build-command-from-config>
 ```
 
-### Claude Code Review Workflow
+### Copilot CLI Review Workflow
+
 ```yaml
-name: Claude Code Review
+name: Copilot CLI Review
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
 jobs:
-  claude-review:
+  copilot-review:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -64,16 +69,19 @@ jobs:
       issues: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: anthropics/claude-code-action@v1
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          prompt: |
-            Review this PR. If you find blocking issues (unsafe code, missing
-            validation, security vulnerabilities, silent error swallowing),
-            submit REQUEST_CHANGES. If clean, APPROVE.
+      - name: Set up Node.js environment
+        uses: actions/setup-node@v4
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot
+      - name: Run Copilot CLI Review
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        run: |
+          copilot -p "You are running in GitHub Actions. Review this PR. If you find blocking issues (unsafe code, missing validation, security vulnerabilities, silent error swallowing), submit REQUEST_CHANGES. If clean, APPROVE." --model claude-opus-4.6 --effort high --yolo --enable-all-github-mcp-tools --no-ask-user --autopilot --secret-env-vars=COPILOT_GITHUB_TOKEN
 ```
 
-Install the Claude Code GitHub App: https://github.com/apps/claude
+Create an org-level Actions secret for Copilot CLI: <https://git.new/PWmXj2I>
