@@ -81,7 +81,12 @@ jobs:
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
         run: |
-          copilot -p "You are running in GitHub Actions. Review this PR. If you find blocking issues (unsafe code, missing validation, security vulnerabilities, silent error swallowing), submit REQUEST_CHANGES. If clean, APPROVE." --model claude-opus-4.6 --effort high --yolo --enable-all-github-mcp-tools --no-ask-user --autopilot --secret-env-vars=COPILOT_GITHUB_TOKEN
+          copilot -p "You are running in GitHub Actions. Review this PR. \
+            If you find blocking issues (unsafe code, missing validation, \
+            security vulnerabilities, silent error swallowing), submit \
+            REQUEST_CHANGES. If clean, APPROVE." --model claude-opus-4.6 \
+            --effort high --yolo --enable-all-github-mcp-tools --no-ask-user \
+            --autopilot --secret-env-vars=COPILOT_GITHUB_TOKEN
 ```
 
 Create an org-level Actions secret for Copilot CLI: <https://git.new/PWmXj2I>
